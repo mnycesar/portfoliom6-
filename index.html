@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>César Maunoury — Portfolio Stratégie Média</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:italic,wght@700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #E2001A; border-radius: 10px; }
+
+        /* Mouse Glow Effect */
+        #cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(226, 0, 26, 0.05);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes reveal-hero {
+            from { opacity: 0; transform: scale(0.95) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-reveal { animation: reveal-hero 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-[#E2001A] selection:text-white">
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-[100] bg-white/5">
+        <div id="scroll-progress" class="h-full bg-[#E2001A] shadow-[0_0_10px_#E2001A] transition-all duration-150 w-0"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 w-[90%] max-w-5xl">
+        <div class="flex justify-between items-center px-8 py-4 rounded-full border border-white/5 backdrop-blur-2xl shadow-2xl transition-all">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="w-8 h-8 bg-[#E2001A] rounded-lg flex items-center justify-center font-black text-white italic tracking-tighter shadow-lg group-hover:rotate-[360deg] transition-transform duration-700 text-base">M</div>
+                <span class="font-black text-[10px] tracking-[0.3em] uppercase hidden sm:block">César Maunoury</span>
+            </div>
+            <div class="flex items-center gap-8 text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">
+                <a href="#profil" class="hover:text-white transition-colors">Profil</a>
+                <a href="#vision" class="hover:text-white transition-colors">Vision</a>
+                <a href="#objectifs" class="hover:text-white transition-colors">Objectifs</a>
+                <a href="#experiences" class="hover:text-white transition-colors">Parcours</a>
+                <button onclick="copyEmail()" class="bg-white/5 hover:bg-[#E2001A] text-white border border-white/10 px-5 py-2 rounded-full transition-all text-[8px] font-black tracking-widest uppercase active:scale-90">
+                    <span id="contact-text">CONTACT</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-20 px-6 text-center overflow-hidden">
+        <div class="max-w-4xl w-full flex flex-col items-center space-y-10 animate-reveal">
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-[0.4em] text-white/60 shadow-inner">
+                <span class="w-1.5 h-1.5 bg-[#E2001A] rounded-full animate-pulse"></span> Disponibilité Septembre 2026
+            </div>
+            
+            <h1 class="text-6xl md:text-[100px] font-black leading-[0.9] tracking-tighter uppercase italic leading-none">
+                AUDIENCE & <br/>
+                <span class="text-[#E2001A] not-italic drop-shadow-[0_0_50px_rgba(226,0,26,0.5)]">PASSION MÉTROPOLE</span>.
+            </h1>
+            
+            <p class="text-lg md:text-2xl text-white/40 leading-relaxed max-w-2xl font-light italic mx-auto">
+                Je m'appelle César Maunoury. En Master à l'<strong>EM Normandie</strong>, je cultive une vision hybride du marketing : la précision de la donnée au service de l'émotion média.
+            </p>
+            
+            <div class="flex flex-col items-center space-y-8 pt-6">
+                <div class="flex flex-wrap gap-5 justify-center">
+                    <a href="https://drive.google.com/file/d/1hv53PKom3k2PqgFXuF9icMikYmw6fzCd/view?usp=sharing" target="_blank" class="group bg-white text-black px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] flex items-center gap-4 hover:bg-[#E2001A] hover:text-white transition-all shadow-xl active:scale-95">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> Parcourir mon CV complet
+                    </a>
+                    <a href="https://www.linkedin.com/in/césar-maunoury-9b2a13277" target="_blank" class="flex items-center gap-4 bg-white/5 border border-white/10 px-8 py-5 rounded-2xl hover:bg-white/10 transition-all group active:scale-95">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-[#0077B5]"></i>
+                        <span class="font-black text-[10px] uppercase tracking-widest italic">Connecter</span>
+                    </a>
+                </div>
+                
+                <div class="text-center group cursor-pointer" onclick="copyEmail()">
+                    <p class="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-2 group-hover:text-[#E2001A] transition-colors italic">
+                        CANDIDATURE ALTERNANCE — CLIQUEZ POUR L'EMAIL
+                    </p>
+                    <p class="text-xl font-black border-b border-white/5 group-hover:border-[#E2001A] transition-all tracking-tighter opacity-60 group-hover:opacity-100 italic">
+                        cesar.maunoury04@em-normandie.fr
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce opacity-20">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil" class="py-40 bg-[#0A101E] relative border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-24 items-center reveal">
+            <div class="space-y-8">
+                <h2 class="text-5xl md:text-[75px] font-black uppercase tracking-tighter italic leading-[0.8] mb-8">
+                    UN PROFIL <br/><span class="text-[#E2001A]">MÉDIA-CENTRIC</span>.
+                </h2>
+                <p class="text-xl text-white/40 font-light italic leading-relaxed border-l-4 border-[#E2001A] pl-10">
+                    J'ai grandi avec les marques du Groupe M6. De la créativité de <strong>Top Chef</strong> à la force d'information de <strong>Zone Interdite</strong>, j'admire cette capacité à se renouveler. C'est cette agilité que je veux nourrir.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] hover:bg-[#E2001A]/5 hover:border-[#E2001A]/30 transition-all duration-700 shadow-xl text-center group">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-[#E2001A] mb-8 mx-auto group-hover:scale-110 group-hover:rotate-12 transition-transform shadow-2xl">
+                        <i data-lucide="globe" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-3 italic">Anglais</p>
+                    <p class="text-2xl font-black uppercase italic tracking-tighter font-black">TOEIC 765</p>
+                </div>
+                <div class="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] hover:bg-[#E2001A]/5 hover:border-[#E2001A]/30 transition-all duration-700 shadow-xl text-center sm:mt-12 group">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-[#E2001A] mb-8 mx-auto group-hover:scale-110 group-hover:-rotate-12 transition-transform">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-3 italic">Formation</p>
+                    <p class="text-2xl font-black uppercase italic tracking-tighter uppercase font-black">BIEN</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="py-40 bg-white text-black relative">
+        <div class="max-w-5xl mx-auto px-8 reveal">
+            <div class="grid lg:grid-cols-2 gap-20 items-start mb-32">
+                <div class="space-y-12 lg:sticky lg:top-40">
+                    <p class="text-[#E2001A] font-black uppercase tracking-[0.8em] text-[10px] italic font-black">Mon Point de Vue</p>
+                    <h2 class="text-6xl md:text-[100px] font-black uppercase italic tracking-tighter leading-[0.85] tracking-tight">MA <br/>VISION.</h2>
+                    <div class="space-y-8 text-xl font-light italic leading-relaxed text-black/70 border-l-4 border-black pl-10">
+                        <p>Pour moi, la télé n'est pas un écran, c'est une <strong>présence</strong>. Mais pour ma génération, elle doit devenir un <strong>réflexe digital</strong>.</p>
+                        <p>Je crois qu'un bon marketing média ne se voit pas : il se ressent à travers une recommandation parfaite sur M6+ ou un moment viral qui crée l'envie.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-10">
+                    <div class="p-10 bg-slate-50 border border-slate-200 rounded-[3rem] shadow-xl relative overflow-hidden group hover:bg-[#E2001A] transition-all duration-700">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md text-[#E2001A]">
+                                <i data-lucide="tv-2" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-black uppercase italic group-hover:text-white transition-colors tracking-tighter">Le Réflexe M6+</h3>
+                        </div>
+                        <p class="text-base text-slate-500 group-hover:text-white/80 transition-colors leading-relaxed font-light italic">L'enjeu n'est plus seulement de diffuser, mais de créer une destination. Mon regard se porte sur l'expérience utilisateur : comment faire de M6+ l'application incontournable du quotidien.</p>
+                    </div>
+
+                    <div class="p-10 bg-slate-900 border border-white/5 rounded-[3rem] shadow-xl relative overflow-hidden group hover:scale-[1.02] transition-all duration-700 text-white">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 bg-[#E2001A] rounded-xl flex items-center justify-center shadow-md text-white">
+                                <i data-lucide="mic-2" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-black uppercase italic tracking-tighter">L'Humain & la Data</h3>
+                        </div>
+                        <p class="text-base text-white/50 leading-relaxed font-light italic">Les chiffres disent le quoi, mais l'empathie dit le pourquoi. Je veux analyser les courbes d'audience pour comprendre les attentes réelles, afin d'ajuster nos messages avec justesse.</p>
+                    </div>
+
+                    <div class="p-10 bg-white border border-slate-100 rounded-[3rem] shadow-2xl relative overflow-hidden group hover:border-[#E2001A] transition-all duration-700">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center shadow-md text-slate-800">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-black uppercase italic tracking-tighter">Synergie Social-to-TV</h3>
+                        </div>
+                        <p class="text-base text-slate-400 leading-relaxed font-light italic">Un moment viral peut faire l'audience d'un programme du lendemain. Ma vision est de créer des ponts permanents entre nos contenus et les plateformes sociales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="group aspect-[16/10] bg-slate-950 rounded-[4rem] p-12 flex flex-col justify-between text-white hover:scale-[0.98] transition-all duration-700 shadow-2xl relative z-10 overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-20 group-hover:opacity-40 transition-all duration-1000 scale-125" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800')"></div>
+                    <i data-lucide="eye" class="w-12 h-12 text-[#E2001A] relative z-10 group-hover:scale-110 transition-transform"></i>
+                    <div class="relative z-10">
+                        <p class="text-2xl font-black uppercase italic leading-none font-black tracking-tight">Capteur de Tendances</p>
+                        <p class="text-xs text-white/40 mt-3 font-bold uppercase tracking-widest italic">Observer pour mieux anticiper les flux.</p>
+                    </div>
+                </div>
+                
+                <div class="group aspect-[16/10] bg-[#E2001A] rounded-[4rem] p-12 flex flex-col justify-between text-white hover:scale-[0.98] transition-all duration-700 shadow-2xl shadow-red-500/30 relative z-10 overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-50 transition-all duration-1000 scale-125" style="background-image: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=800')"></div>
+                    <i data-lucide="heart" class="w-12 h-12 text-white relative z-10 group-hover:scale-110 transition-transform"></i>
+                    <div class="relative z-10">
+                        <p class="text-2xl font-black uppercase italic leading-none font-black tracking-tight">Vecteur d'Émotions</p>
+                        <p class="text-xs text-white/80 mt-3 font-bold uppercase tracking-widest italic">Faire de chaque programme un rendez-vous.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectifs Section -->
+    <section id="objectifs" class="py-40 bg-[#0F172A] relative">
+        <div class="max-w-5xl mx-auto px-8 reveal">
+            <div class="text-center mb-32">
+                <p class="text-[#E2001A] font-black uppercase tracking-[0.8em] text-[10px] mb-8 italic">Mon Engagement</p>
+                <h2 class="text-6xl md:text-[100px] font-black uppercase italic tracking-tighter leading-none italic font-black uppercase underline decoration-[#E2001A]/30 underline-offset-[20px]">CE QUE JE SOUHAITE <br/>BÂTIR AVEC VOUS.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Obj 1 -->
+                <div class="group relative p-12 bg-white/[0.02] border border-white/5 rounded-[4rem] hover:bg-white/[0.05] hover:border-[#E2001A]/50 transition-all duration-700 shadow-2xl flex flex-col items-start hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(226,0,26,0.3)] transition-all text-yellow-500">
+                        <i data-lucide="star" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase italic mb-6 tracking-tighter italic font-black">S'Imprégner</h3>
+                    <p class="text-lg text-white/40 leading-relaxed font-light italic group-hover:text-white/80 transition-colors italic leading-tight">Devenir un expert de l'ADN M6 pour porter l'image de marque avec justesse sur tous les supports.</p>
+                </div>
+                <!-- Obj 2 -->
+                <div class="group relative p-12 bg-white/[0.02] border border-white/5 rounded-[4rem] hover:bg-white/[0.05] hover:border-[#E2001A]/50 transition-all duration-700 shadow-2xl flex flex-col items-start hover:-translate-y-2 text-red-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(226,0,26,0.3)] transition-all">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase italic mb-6 tracking-tighter italic font-black text-white">Susciter l'envie</h3>
+                    <p class="text-lg text-white/40 leading-relaxed font-light italic group-hover:text-white/80 transition-colors italic leading-tight">Optimiser les parcours pour faire de M6+ le réflexe quotidien des 15-34 ans.</p>
+                </div>
+                <!-- Obj 3 -->
+                <div class="group relative p-12 bg-white/[0.02] border border-white/5 rounded-[4rem] hover:bg-white/[0.05] hover:border-[#E2001A]/50 transition-all duration-700 shadow-2xl flex flex-col items-start hover:-translate-y-2 text-blue-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(226,0,26,0.3)] transition-all">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase italic mb-6 tracking-tighter italic font-black text-white">Fédérer</h3>
+                    <p class="text-lg text-white/40 leading-relaxed font-light italic group-hover:text-white/80 transition-colors italic leading-tight">Animer la conversation là où l'audience se trouve : sur tous les réseaux sociaux.</p>
+                </div>
+                <!-- Obj 4 -->
+                <div class="group relative p-12 bg-white/[0.02] border border-white/5 rounded-[4rem] hover:bg-white/[0.05] hover:border-[#E2001A]/50 transition-all duration-700 shadow-2xl flex flex-col items-start hover:-translate-y-2 text-green-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(226,0,26,0.3)] transition-all">
+                        <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase italic mb-6 tracking-tighter italic font-black text-white">Transformer</h3>
+                    <p class="text-lg text-white/40 leading-relaxed font-light italic group-hover:text-white/80 transition-colors italic leading-tight">Traduire les chiffres d'audience en opportunités marketing et créatives concrètes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outils Section -->
+    <section id="outils" class="py-40 relative">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-24 items-center reveal">
+            <div class="space-y-12">
+                <h2 class="text-5xl md:text-[85px] font-black uppercase italic tracking-tighter leading-[0.8] font-black italic">MAÎTRISE <br/><span class="text-[#E2001A]">DIGITALE</span>.</h2>
+                <div class="space-y-12">
+                    <!-- Progress bars -->
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-4 text-[#E2001A]"><i data-lucide="bar-chart-3" class="w-4 h-4"></i><span class="font-black uppercase text-[10px] tracking-[0.3em] text-white/50 italic">Engagement Audience & Social-to-TV</span></div>
+                            <span class="font-black text-lg text-[#E2001A] italic tracking-tighter">95%</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden shadow-inner"><div class="skill-progress h-full bg-gradient-to-r from-[#E2001A] to-red-400 transition-all duration-[2000ms] ease-in-out" style="width: 0%" data-level="95"></div></div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-4 text-slate-400"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="font-black uppercase text-[10px] tracking-[0.3em] text-white/50 italic">Logique Data & Analyse Excel</span></div>
+                            <span class="font-black text-lg text-white italic tracking-tighter">90%</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden shadow-inner"><div class="skill-progress h-full bg-slate-500 transition-all duration-[2000ms] ease-in-out" style="width: 0%" data-level="90"></div></div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-4 text-blue-500"><i data-lucide="palette" class="w-4 h-4"></i><span class="font-black uppercase text-[10px] tracking-[0.3em] text-white/50 italic">Direction Artistique Canva</span></div>
+                            <span class="font-black text-lg text-blue-500 italic tracking-tighter">90%</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden shadow-inner"><div class="skill-progress h-full bg-blue-600 transition-all duration-[2000ms] ease-in-out" style="width: 0%" data-level="90"></div></div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-4 text-orange-500"><i data-lucide="presentation" class="w-4 h-4"></i><span class="font-black uppercase text-[10px] tracking-[0.3em] text-white/50 italic">Pitch & PowerPoint Strategy</span></div>
+                            <span class="font-black text-lg text-orange-500 italic tracking-tighter">85%</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden shadow-inner"><div class="skill-progress h-full bg-orange-500 transition-all duration-[2000ms] ease-in-out" style="width: 0%" data-level="85"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative grid grid-cols-2 gap-6">
+                <div class="group relative p-10 bg-white/[0.02] border border-white/5 rounded-[3.5rem] flex flex-col items-center text-center hover:scale-[1.05] transition-all duration-700 shadow-2xl overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-20 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop')"></div>
+                    <div class="w-20 h-20 bg-white/5 rounded-[2.5rem] flex items-center justify-center mb-8 text-[#E2001A] group-hover:bg-[#E2001A] group-hover:text-white transition-all shadow-2xl relative z-10 border border-white/5">
+                        <i data-lucide="palette" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="font-black uppercase text-xs mb-1 tracking-[0.2em] italic group-hover:text-white relative z-10 italic font-black">CANVA PRO</h4>
+                </div>
+                <div class="group relative p-10 bg-white/[0.02] border border-white/5 rounded-[3.5rem] flex flex-col items-center text-center hover:scale-[1.05] transition-all duration-700 shadow-2xl overflow-hidden mt-12">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-20 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop')"></div>
+                    <div class="w-20 h-20 bg-white/5 rounded-[2.5rem] flex items-center justify-center mb-8 text-[#E2001A] group-hover:bg-[#E2001A] group-hover:text-white transition-all shadow-2xl relative z-10 border border-white/5">
+                        <i data-lucide="file-spreadsheet" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="font-black uppercase text-xs mb-1 tracking-[0.2em] italic group-hover:text-white relative z-10 italic font-black">EXCEL</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parcours -->
+    <section id="experiences" class="py-40 bg-[#0A101E] border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-8 reveal">
+            <div class="flex justify-between items-baseline mb-24">
+                <h2 class="text-6xl md:text-[100px] font-black uppercase italic tracking-tighter leading-none italic font-black uppercase underline decoration-[#E2001A]/20 underline-offset-[20px]">PARCOURS.</h2>
+            </div>
+            <div class="space-y-12">
+                <!-- Exp 1 -->
+                <div class="group relative p-12 bg-white/[0.01] border border-white/5 rounded-[4.5rem] hover:bg-white/[0.03] hover:border-[#E2001A]/30 transition-all duration-700 grid lg:grid-cols-12 gap-10 items-center shadow-2xl overflow-hidden">
+                    <div class="lg:col-span-3">
+                        <span class="text-6xl font-black italic text-white/[0.03] group-hover:text-[#E2001A]/20 transition-colors leading-none tracking-tighter italic font-black">2025</span>
+                        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E2001A] mt-4 italic font-black uppercase tracking-widest">ROLAND-GARROS — PARIS</p>
+                    </div>
+                    <div class="lg:col-span-6 border-l-0 lg:border-l border-white/5 lg:pl-10 font-black italic">
+                        <h4 class="text-3xl font-black uppercase italic tracking-tighter mb-4 group-hover:text-white transition-colors">L'Hospitalité VIP</h4>
+                        <p class="text-white/40 text-lg leading-relaxed font-light italic group-hover:text-white/70 transition-colors italic leading-tight">Gérer l'irréprochable. Dans l'effervescence du Grand Chelem, ma mission était de garantir une expérience sans couture à une clientèle internationale exigeante.</p>
+                    </div>
+                    <div class="lg:col-span-3 flex flex-wrap gap-2 justify-end">
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Luxe</span>
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Rigueur</span>
+                    </div>
+                </div>
+                <!-- Exp 2 -->
+                <div class="group relative p-12 bg-white/[0.01] border border-white/5 rounded-[4.5rem] hover:bg-white/[0.03] hover:border-[#E2001A]/30 transition-all duration-700 grid lg:grid-cols-12 gap-10 items-center shadow-2xl overflow-hidden">
+                    <div class="lg:col-span-3">
+                        <span class="text-6xl font-black italic text-white/[0.03] group-hover:text-[#E2001A]/20 transition-colors leading-none tracking-tighter italic font-black">2024</span>
+                        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E2001A] mt-4 italic font-black uppercase tracking-widest">LEFRENCHWAY</p>
+                    </div>
+                    <div class="lg:col-span-6 border-l-0 lg:border-l border-white/5 lg:pl-10 font-black italic">
+                        <h4 class="text-3xl font-black uppercase italic tracking-tighter mb-4 group-hover:text-white transition-colors">Coordination Terrain</h4>
+                        <p class="text-white/40 text-lg leading-relaxed font-light italic group-hover:text-white/70 transition-colors italic leading-tight">Maîtriser l'imprévu. Piloter la logistique d'événements de prestige demande une réactivité immédiate et une vision globale du dispositif.</p>
+                    </div>
+                    <div class="lg:col-span-3 flex flex-wrap gap-2 justify-end">
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Agilité</span>
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Terrain</span>
+                    </div>
+                </div>
+                <!-- Exp 3 (Added) -->
+                <div class="group relative p-12 bg-white/[0.01] border border-white/5 rounded-[4.5rem] hover:bg-white/[0.03] hover:border-[#E2001A]/30 transition-all duration-700 grid lg:grid-cols-12 gap-10 items-center shadow-2xl overflow-hidden">
+                    <div class="lg:col-span-3">
+                        <span class="text-6xl font-black italic text-white/[0.03] group-hover:text-[#E2001A]/20 transition-colors leading-none tracking-tighter italic font-black">2023-24</span>
+                        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E2001A] mt-4 italic font-black uppercase tracking-widest">PROJET CONSULTING — EM NORMANDIE</p>
+                    </div>
+                    <div class="lg:col-span-6 border-l-0 lg:border-l border-white/5 lg:pl-10 font-black italic">
+                        <h4 class="text-3xl font-black uppercase italic tracking-tighter mb-4 group-hover:text-white transition-colors">Stratégie & Analyse de Marché</h4>
+                        <p class="text-white/40 text-lg leading-relaxed font-light italic group-hover:text-white/70 transition-colors italic leading-tight">Appliquer la théorie à la réalité. Réalisation d'un audit stratégique complet pour une marque partenaire, axé sur la captation des nouvelles audiences.</p>
+                    </div>
+                    <div class="lg:col-span-3 flex flex-wrap gap-2 justify-end">
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Audit</span>
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Analyse</span>
+                    </div>
+                </div>
+                <!-- Exp 4 (Added) -->
+                <div class="group relative p-12 bg-white/[0.01] border border-white/5 rounded-[4.5rem] hover:bg-white/[0.03] hover:border-[#E2001A]/30 transition-all duration-700 grid lg:grid-cols-12 gap-10 items-center shadow-2xl overflow-hidden">
+                    <div class="lg:col-span-3">
+                        <span class="text-6xl font-black italic text-white/[0.03] group-hover:text-[#E2001A]/20 transition-colors leading-none tracking-tighter italic font-black">2022</span>
+                        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E2001A] mt-4 italic font-black uppercase tracking-widest">SAINT MACLOU — SIÈGE</p>
+                    </div>
+                    <div class="lg:col-span-6 border-l-0 lg:border-l border-white/5 lg:pl-10 font-black italic">
+                        <h4 class="text-3xl font-black uppercase italic tracking-tighter mb-4 group-hover:text-white transition-colors">Stage Assistant CEO</h4>
+                        <p class="text-white/40 text-lg leading-relaxed font-light italic group-hover:text-white/70 transition-colors italic leading-tight">Découvrir les leviers du business. Immersion stratégique en Comité de Direction et suivi opérationnel des enjeux de transformation de l'enseigne.</p>
+                    </div>
+                    <div class="lg:col-span-3 flex flex-wrap gap-2 justify-end">
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Stratégie</span>
+                        <span class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-[0.3em]">Business</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Passions -->
+    <section id="passions" class="py-40 bg-[#0A101E]">
+        <div class="max-w-6xl mx-auto px-8 reveal">
+            <div class="flex flex-col items-center text-center mb-32">
+                <h2 class="text-5xl md:text-[110px] font-black uppercase italic tracking-tighter leading-none mb-10 italic font-black relative z-10 italic uppercase font-black tracking-tight uppercase underline decoration-[#E2001A]/20 underline-offset-[20px]">HORS <br/><span class="text-[#E2001A]">ANTENNE</span>.</h2>
+                <p class="text-white/20 font-black uppercase tracking-[0.6em] text-[10px] italic font-black relative z-10 italic uppercase font-black tracking-widest italic tracking-widest">Ce qui nourrit ma vision du monde</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group relative h-[600px] rounded-[5rem] overflow-hidden cursor-pointer shadow-2xl transition-all duration-1000 hover:scale-[0.98] border border-white/5">
+                    <div class="absolute inset-0 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800&auto=format&fit=crop')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A101E] via-transparent to-transparent opacity-95 group-hover:opacity-90 transition-all duration-700"></div>
+                    <div class="absolute inset-0 p-12 flex flex-col justify-between z-10">
+                        <div class="w-16 h-16 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex items-center justify-center group-hover:bg-[#E2001A] group-hover:shadow-[0_0_30px_#E2001A] transition-all duration-700 shadow-2xl">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-[10px] font-black uppercase tracking-[0.4em] bg-[#E2001A] px-6 py-2 rounded-full inline-block shadow-2xl italic font-black italic tracking-widest uppercase">JAPON</span>
+                            <h3 class="text-4xl font-black uppercase italic tracking-tighter leading-none italic font-black italic uppercase font-black leading-tight italic tracking-tighter">Esthétique & Rigueur</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative h-[600px] rounded-[5rem] overflow-hidden cursor-pointer shadow-2xl transition-all duration-1000 hover:scale-[0.98] border border-white/5">
+                    <div class="absolute inset-0 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1560012057-4372e14c5085?auto=format&fit=crop&q=80&w=800')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A101E] via-transparent to-transparent opacity-95 group-hover:opacity-90 transition-all duration-700"></div>
+                    <div class="absolute inset-0 p-12 flex flex-col justify-between z-10">
+                        <div class="w-16 h-16 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex items-center justify-center group-hover:bg-[#E2001A] group-hover:shadow-[0_0_30px_#E2001A] transition-all duration-700 shadow-2xl">
+                            <i data-lucide="trophy" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-[10px] font-black uppercase tracking-[0.4em] bg-[#E2001A] px-6 py-2 rounded-full inline-block shadow-2xl italic font-black italic tracking-widest uppercase">TENNIS</span>
+                            <h3 class="text-4xl font-black uppercase italic tracking-tighter leading-none italic font-black italic uppercase font-black leading-tight italic tracking-tighter">Mental de Gagneur</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative h-[600px] rounded-[5rem] overflow-hidden cursor-pointer shadow-2xl transition-all duration-1000 hover:scale-[0.98] border border-white/5">
+                    <div class="absolute inset-0 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=800&auto=format&fit=crop')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A101E] via-transparent to-transparent opacity-95 group-hover:opacity-90 transition-all duration-700"></div>
+                    <div class="absolute inset-0 p-12 flex flex-col justify-between z-10">
+                        <div class="w-16 h-16 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex items-center justify-center group-hover:bg-[#E2001A] group-hover:shadow-[0_0_30px_#E2001A] transition-all duration-700 shadow-2xl">
+                            <i data-lucide="cpu" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-[10px] font-black uppercase tracking-[0.4em] bg-[#E2001A] px-6 py-2 rounded-full inline-block shadow-2xl italic font-black italic tracking-widest uppercase">ÉCHECS</span>
+                            <h3 class="text-4xl font-black uppercase italic tracking-tighter leading-none italic font-black italic uppercase font-black leading-tight italic tracking-tighter">Trois Coups d'Avance</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative h-[600px] rounded-[5rem] overflow-hidden cursor-pointer shadow-2xl transition-all duration-1000 hover:scale-[0.98] border border-white/5">
+                    <div class="absolute inset-0 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-1000 scale-125 group-hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A101E] via-transparent to-transparent opacity-95 group-hover:opacity-90 transition-all duration-700"></div>
+                    <div class="absolute inset-0 p-12 flex flex-col justify-between z-10">
+                        <div class="w-16 h-16 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex items-center justify-center group-hover:bg-[#E2001A] group-hover:shadow-[0_0_30px_#E2001A] transition-all duration-700 shadow-2xl">
+                            <i data-lucide="compass" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-[10px] font-black uppercase tracking-[0.4em] bg-[#E2001A] px-6 py-2 rounded-full inline-block shadow-2xl italic font-black italic tracking-widest uppercase">VOYAGES</span>
+                            <h3 class="text-4xl font-black uppercase italic tracking-tighter leading-none italic font-black italic uppercase font-black leading-tight italic tracking-tighter">Ouverture d'Esprit</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Quote -->
+    <section id="contact" class="py-60 relative overflow-hidden bg-white text-black border-t border-slate-100 text-center">
+        <div class="max-w-5xl mx-auto px-8 relative z-10 reveal">
+            <p class="text-[#E2001A] font-black uppercase tracking-[1em] text-[12px] mb-16 italic font-black italic underline underline-offset-[16px] decoration-[#E2001A]/30 uppercase font-black italic uppercase tracking-widest uppercase">Prêt pour le direct</p>
+            <h2 class="text-7xl md:text-[200px] font-black uppercase italic tracking-tighter leading-[0.75] mb-32 italic font-black tracking-tight uppercase font-black italic leading-none uppercase">PRÊT POUR <br/>LE <span class="text-[#E2001A] not-italic drop-shadow-[0_20px_50px_rgba(226,0,26,0.2)]">DIRECT ?</span></h2>
+            
+            <div class="flex flex-col items-center gap-16">
+                <button onclick="copyEmail()" class="group relative p-12 rounded-[4rem] w-full max-w-3xl bg-black text-white hover:bg-[#E2001A] transition-all duration-[800ms] shadow-2xl overflow-hidden hover:-translate-y-2 active:scale-[0.98] border border-white/5">
+                    <div class="absolute top-10 right-16 opacity-[0.05] group-hover:opacity-[0.15] transition-opacity duration-1000">
+                        <i data-lucide="check" class="w-32 h-32"></i>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.8em] mb-6 opacity-40 group-hover:opacity-100 uppercase tracking-widest italic font-bold transition-all">CLIQUEZ POUR COPIER MON E-MAIL</p>
+                    <p id="email-display" class="text-2xl md:text-5xl font-black break-all tracking-tighter uppercase italic group-hover:scale-105 transition-transform italic uppercase font-black leading-none italic font-black underline decoration-white/10 underline-offset-8">cesar.maunoury04@em-normandie.fr</p>
+                </button>
+
+                <div class="flex flex-wrap justify-center gap-10">
+                    <a href="https://www.linkedin.com/in/césar-maunoury-9b2a13277" target="_blank" class="flex items-center gap-6 bg-black/5 px-12 py-6 rounded-[2rem] hover:bg-black hover:text-white transition-all group shadow-2xl active:scale-95 border border-black/5">
+                        <i data-lucide="linkedin" class="w-8 h-8 text-[#0077B5] group-hover:rotate-12 transition-transform duration-500"></i>
+                        <span class="font-black text-xl uppercase tracking-widest italic uppercase font-black italic tracking-tighter italic font-black uppercase tracking-[0.2em] italic font-black uppercase">LinkedIn</span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1hv53PKom3k2PqgFXuF9icMikYmw6fzCd/view?usp=sharing" target="_blank" class="flex items-center gap-6 bg-[#E2001A] text-white px-12 py-6 rounded-[2rem] hover:bg-red-700 transition-all shadow-xl group active:scale-95">
+                        <i data-lucide="download" class="w-8 h-8"></i>
+                        <span class="font-black text-xl uppercase tracking-widest italic uppercase font-black italic tracking-tighter italic font-black uppercase tracking-[0.2em] italic font-black uppercase tracking-tighter">Mon CV PDF</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-60 pt-32 border-t border-black/10 text-center flex flex-col items-center">
+                <div class="w-12 h-1 bg-[#E2001A] mb-12"></div>
+                <div class="relative max-w-4xl px-6">
+                    <p class="text-4xl md:text-6xl italic font-serif text-slate-800 leading-[1.1] font-medium tracking-tight font-serif-italic">
+                        « Mettre le marketing au service de <span class="text-[#E2001A] font-black not-italic border-b-4 border-red-500 pb-2">l'audience</span>, <br/>et l'audience au cœur de chaque décision. »
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center text-white/10 text-[9px] font-black uppercase tracking-[1.5em] bg-[#0A101E] italic font-black tracking-widest opacity-20 uppercase tracking-[1em] italic font-black tracking-widest font-black tracking-widest uppercase tracking-tighter">
+        CÉSAR MAUNOURY — STRATÈGE MÉTROPOLE — 2026
+    </footer>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Mouse Glow Tracking
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scroll-progress');
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.pageYOffset / totalHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+
+            // Skill bars animation on visibility
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom >= 0) {
+                    bar.style.width = bar.getAttribute('data-level') + '%';
+                }
+            });
+        });
+
+        // Scroll Reveal Implementation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Copy Email Function
+        function copyEmail() {
+            const email = "cesar.maunoury04@em-normandie.fr";
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = email;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const btnText = document.getElementById('contact-text');
+            const emailDisplay = document.getElementById('email-display');
+            const originalText = btnText.innerText;
+            const originalEmail = emailDisplay.innerText;
+
+            btnText.innerText = "COPIÉ !";
+            if(emailDisplay) emailDisplay.innerText = "MAIL COPIÉ !";
+            
+            setTimeout(() => {
+                btnText.innerText = originalText;
+                if(emailDisplay) emailDisplay.innerText = originalEmail;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
